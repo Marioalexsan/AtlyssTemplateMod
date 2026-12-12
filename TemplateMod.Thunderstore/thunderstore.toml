@@ -1,0 +1,34 @@
+[config]
+schemaVersion = "0.0.1"
+
+[publish]
+repository = "https://thunderstore.io"
+communities = [ "atlyss", ]
+
+# TODO: Set any extra categories for your mod here
+[publish.categories]
+atlyss = [ "Mods", ]
+
+# TODO: Set your team name, package name, description, and website here
+[package]
+namespace = "AuthorName"
+name = "TemplateMod"
+description = "My first mod!"
+websiteUrl = "https://github.com/Marioalexsan/AtlyssTemplateMod"
+containsNsfwContent = false
+
+# TODO: Add any dependencies for other packages here
+[package.dependencies]
+BepInEx-BepInExPack = "5.4.2305"
+
+# TODO: If you need to bundle any other files, add more [[build.copy]] sections
+[build]
+icon = "icon.png"
+readme = "README.md"
+outdir = "../_Thunderstore"
+[[build.copy]]
+source = "CHANGELOG.md"
+target = "CHANGELOG.md"
+[[build.copy]]
+source = "bin/tsstaging/AuthorName.TemplateMod.dll"
+target = "BepInEx/plugins/AuthorName.TemplateMod.dll"

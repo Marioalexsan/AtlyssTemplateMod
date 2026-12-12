@@ -1,26 +1,31 @@
-﻿using BepInEx;
+﻿using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
 
-namespace TemplateMod;
+namespace AuthorName.TemplateMod;
 
-[BepInPlugin(ModInfo.GUID, ModInfo.NAME, ModInfo.VERSION)]
-[HarmonyPatch(typeof(TemplateMod), MethodType.Constructor)]
-public class TemplateMod : BaseUnityPlugin
+public class TemplateMod : MonoBehaviour
 {
-    private readonly Harmony _harmony = new Harmony($"{ModInfo.GUID}");
+    private readonly Harmony _harmony = new(Plugin.Id);
 
-    public TemplateMod()
-    {
-        UnityEngine.Debug.Log($"{ModInfo.NAME} constructed!");
-    }
+    public static ConfigEntry<int> MyConfigOption { get; private set; } = null!;
 
     private void Awake()
     {
-        UnityEngine.Debug.Log($"{ModInfo.NAME} patching!");
-        _harmony.PatchAll();
+        MyConfigOption = Plugin.Config.Bind(
+            "General",
+            "MyStringConfigOption",
+            1234,
+            "You can use the config file to store options for your mod!"
+        );
+        
+        // TODO: Uncomment this once you have Harmony patches created
+        // _harmony.PatchAll();
 
-        UnityEngine.Debug.Log($"Hello from {ModInfo.NAME}!");
-        UnityEngine.Debug.Log($"Application version is ${Application.version}.");
+        Plugin.Logger.LogDebug($"Hello from {Plugin.Name}!");
+        Plugin.Logger.LogDebug($"Mod GUID: {Plugin.Id}");
+        Plugin.Logger.LogDebug($"Mod version: {Plugin.Version}");
+        Plugin.Logger.LogDebug($"Mod DLL location: {Plugin.Info.Location}");
+        Plugin.Logger.LogDebug($"MyConfigOption value: {MyConfigOption.Value}");
     }
 }

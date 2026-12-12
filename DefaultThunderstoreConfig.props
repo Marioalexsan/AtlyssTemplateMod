@@ -1,0 +1,16 @@
+<Project>
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+    </PropertyGroup>
+
+    <Target Name="StageFiles" AfterTargets="AfterBuild">
+        <ItemGroup>
+            <MySourceFiles Include="$(OutDir)/*.*"/>
+        </ItemGroup>
+        <Copy SourceFiles="@(MySourceFiles)" DestinationFolder="$(ProjectDir)bin/tsstaging" />
+    </Target>
+
+    <Target Name="ThunderstoreBuild" AfterTargets="StageFiles">
+        <Exec Command="tcli build --package-version $(ModVersion)" WorkingDirectory="$(ProjectDir)" />
+    </Target>
+</Project>

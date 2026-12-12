@@ -1,0 +1,13 @@
+﻿<Project>
+    <PropertyGroup>
+        <!-- TODO: Set your ATLYSS_Data/Managed path here -->
+        <ManagedDir>/home/alex/.local/share/Steam/steamapps/common/ATLYSS/ATLYSS_Data/Managed/</ManagedDir>
+        <!-- TODO: Increment this for each new version you want to publish -->
+        <ModVersion>1.0.0</ModVersion>
+    </PropertyGroup>
+
+    <!-- Emit Unity's ProfilerMarkers in debug builds -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+        <DefineConstants>ENABLE_PROFILER</DefineConstants>
+    </PropertyGroup>
+</Project>

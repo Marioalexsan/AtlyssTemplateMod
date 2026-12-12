@@ -1,33 +1,71 @@
-# ATLYSS Template Mod
+# BepInEx Template Mod
 
-This is a VS 2022 project that can be used as a basis for making BepInEx 5 plugins for ATLYSS.
+This is a BepInEx mod template for Atlyss that can also be used to package and publish mods to Thunderstore using `tcli`.
 
-This template is targeted towards publishing mods with Thunderstore, and will generate a ZIP package for it upon building.
+You'll need to install the .NET 10 SDK (or later) for this template.
 
-# Configuring the project
+# Creating a new project from the template
 
-Set the following properties in [Directory.Build.props](./TemplateMod/Directory.Build.props):
-- `AtlyssPath` - **IMPORTANT** - the install path for Atlyss on your machine, used to reference the game assembly
-- `CreateThunderstorePackage` - `true` to generate a Thunderstore package, `false` to skip it; usually you want this set to `true`
-- `ThunderstorePackageName` - the name of the package; used as the `name` field in `manifest.json`, and is part of the generated ZIP name
-- `ThunderstoreTeamName` - the team used for publishing this package; this should match the team that you normally use to upload to Thunderstore, and is part of the generated ZIP name
-  - while not normally required, specifying this correctly allows you to install the mod locally without having to specify the author every time
-- `ThunderstorePackageDescription` - the description for the package; used as the `description` field in `manifest.json`
-- `ThunderstoreWebsite` - a link to a git repository, website, contact page, etc.; used as the `website` field in `manifest.json`
-- `ThunderstoreDependency` - a dependency string for a package from Thunderstore; all `ThunderstoreDependency` items are combined and used as the `dependencies` field in `manifest.json`
-- `ThunderstoreAssemblyInclude` - an assembly to copy over to the generated ZIP package; by default, the generated plugin assembly is included
-  - you should include any third-party or runtime dependencies that don't come from Thunderstore dependencies, or aren't bundled with ATLYSS itself 
+You can download this project from GitHub as a ZIP and unpack it in a folder.
 
-Also set the following properties in the `.csproj` for the plugin:
-- `AssemblyName` - name of the generated plugin assembly, also used as the GUID of the plugin
-- `Product` - used as the name of the plugin
-- `Version` - used as the version of the plugin and the `version` field in `manifest.json`
+You can also clone it with Git. Make sure to delete the `.git` folder after cloning, since otherwise it will try to
+pull and push to this repository:
+```sh
+git clone https://github.com/Marioalexsan/AtlyssTemplateMod.git
+cd AtlyssTemplateMod/
+rm -r .git
+```
+
+Next, update your project by following these steps:
+1. In `Directory.Build.props`, set `ManagedDir` to the path of the `ATLYSS_Data/Managed` folder from your game installation.
+2. Rename the following folders and files so they refer to your mod:
+   - `TemplateMod/TemplateMod.csproj`
+     - In it, change `AssemblyName`, `RootNamespace` and `AssemblyTitle` to reference the new mod name, and your nickname.
+   - `TemplateMod/TemplateMod.cs`
+     - Also rename the `TemplateMod` class in it.
+   - `TemplateMod/` folder
+   - `TemplateMod.Thunderstore/TemplateMod.Thunderstore.csproj`
+     - In it, update the project reference for `TemplateMod.csproj` so that it uses the new name.
+   - `TemplateMod.Thunderstore/` folder
+   - `TemplateMod.slnx`
+     - In it, update the two project references in it so they point to the new paths.
+3. Go to the Thunderstore project in the solution, and edit `thunderstore.toml`:
+   - Set `namespace` to your Thunderstore team's name.
+   - Set `name` to the name that you want to use for your Thunderstore package.
+   - Set `description` to a short text that tells people about your mod.
+   - Set `websiteUrl` to your GitHub repo, your own website, or remove it if you don't have one.
+   - If your mod has NSFW content, set `containsNsfwContent` to `true`.
+   - If you have any dependencies on Thunderstore packages, you can add them under `[package.dependencies]`.
+   - If you need to bundle any additional files, you can do so by adding more `[[build.copy]]` entries.
+
+# Building your project
+
+It's as simple as:
+```sh
+# Remove verbosity if you don't want to see tcli output
+dotnet build --verbosity detailed
+```
+
+This will build your project, and also build a Thunderstore package under `_Thunderstore/`.
 
 # Distributing on Thunderstore
 
-You can distribute your mod on Thunderstore by uploading the generated ZIP package.
+First of all, make sure to increment the `ModVersion` property from `Directory.Build.props`!
 
-Before uploading, double check that the ZIP package contains the correct files (manifest.json, icon.png, README.md, CHANGELOG.md) and has only the strictly necessary assemblies in the "plugins" folder.
+Afterwards, you should probably update these files from the Thunderstore project:
+- `README.md`, describe your mod and its features in there.
+- `CHANGELOG.md`, add a new entry for your new version and describe the changes you made to the mod in it.
+- `icon.png`, make sure this is a custom icon and not the default one!
+
+You can then build your mod and distribute it on Thunderstore by uploading the generated ZIP package from `_Thunderstore/`.
+
+If you feel adventurous, you can also upload it directly using `tcli publish`, and a service account token.
+```sh
+cd TemplateMod.Thunderstore
+tcli publish --token $YOUR_SERVICE_TOKEN
+```
+
+If you use this method, make sure to treat your service token as a password, and store it safely (like `kwallet` on Linux).
 
 # Testing locally using r2modman
 
@@ -35,29 +73,13 @@ You can use the "Import local mod" in r2modman options to import your generated 
 
 This allows you to test your mod, and check that it will work properly for people who install it from Thunderstore.
 
-![](https://i.imgur.com/qAsRVyA.png)
-
-# Best practices
-
-- Change places that reference the "TemplateMod" name to the actual name of your mod
-  - Rename `TemplateMod.csproj` and the `TemplateMod` folder to the name of your mod
-  - Rename `TemplateMod.sln` to the name of your mod, then open it with Notepad, and change the `TemplateMod/TemplateMod.csproj` path from the `Project()` reference to the updated path for your project
-  - Change variables in `Directory.Build.props` and the `.csproj` that say "TemplateMod" to the name of your mod
-- Describe your mod in the README.md Thunderstore file, and add some form of contact info for people who want to report bugs or give suggestions
-- Increment your `Version` property in the project every time you want to upload an update according to Semantic Versioning rules: https://semver.org/
-- For the plugin GUID (`AssemblyName`) and package name (`ThunderstorePackageName`), it's best to restrict it to the following characters: [A-Za-z0-9_]
-  - Underscores are displayed as spaces in Thunderstore
-- Do not change the `ThunderstorePackageName` after uploading your mod; if you do, Thunderstore will see it as a new, unique mod, instead of updating your old submission
-- Set `ThunderstoreTeamName` as the name of the team you use to upload the mod on Thunderstore, and don't change it
+![](https://raw.githubusercontent.com/Marioalexsan/marioalexsan.github.io/refs/heads/master/assets/atlyss/templatemod/localinstall.png)
 
 # Additional resources
 
-Alternative templates:
-- [AtlyssBIETemplate](https://github.com/RobynLlama/AtlyssBIETemplate) by [Robyn](https://github.com/RobynLlama)
+You can also look at these templates if you want other options:
+- [Lethal Company Modding template](https://github.com/LethalCompanyModding/LCM-Template-TSPublishing)
 - [ATLYSS-Template](https://github.com/Nestorboy/ATLYSS-Template) by [Nestorboy](https://github.com/Nestorboy)
-
-Documentation:
-- Thunderstore package format: https://thunderstore.io/c/atlyss/create/docs/
 
 # Contributors
 

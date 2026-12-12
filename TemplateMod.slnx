@@ -1,0 +1,14 @@
+<Solution>
+    <Folder Name="/Solution Files/">
+        <File Path=".gitignore" />
+        <File Path="DefaultPluginConfig.props" />
+        <File Path="DefaultThunderstoreConfig.props" />
+        <File Path="Directory.Build.props" />
+        <File Path="LICENSE" />
+        <File Path="nuget.config" />
+        <File Path="README.md" />
+    </Folder>
+    <!-- TODO: Rename and update the paths to these projects -->
+    <Project Path="TemplateMod.Thunderstore/TemplateMod.Thunderstore.csproj" Type="C#" />
+    <Project Path="TemplateMod/TemplateMod.csproj" />
+</Solution>

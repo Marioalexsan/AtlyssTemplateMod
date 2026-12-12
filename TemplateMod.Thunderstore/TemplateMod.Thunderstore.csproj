@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <!-- TODO: Update this project reference's name -->
+        <ProjectReference Include="../TemplateMod/TemplateMod.csproj" />
+    </ItemGroup>
+
+    <Import Project="../DefaultThunderstoreConfig.props" />
+</Project>
