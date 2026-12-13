@@ -50,7 +50,8 @@ This will build your project, and also build a Thunderstore package under `_Thun
 
 # Distributing on Thunderstore
 
-First of all, make sure to increment the `ModVersion` property from `Directory.Build.props`!
+First of all, make sure to increment the `ModVersion` property from `Directory.Build.props` and `thunderstore.toml`
+in the Thunderstore project!
 
 Afterwards, you should probably update these files from the Thunderstore project:
 - `README.md`, describe your mod and its features in there.

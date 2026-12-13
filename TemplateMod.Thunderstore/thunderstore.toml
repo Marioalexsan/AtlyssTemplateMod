@@ -13,6 +13,7 @@ atlyss = [ "Mods", ]
 [package]
 namespace = "AuthorName"
 name = "TemplateMod"
+version = "1.0.0"
 description = "My first mod!"
 websiteUrl = "https://github.com/Marioalexsan/AtlyssTemplateMod"
 containsNsfwContent = false

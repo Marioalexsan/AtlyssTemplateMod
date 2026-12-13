@@ -11,6 +11,6 @@
     </Target>
 
     <Target Name="ThunderstoreBuild" AfterTargets="StageFiles">
-        <Exec Command="tcli build --package-version $(ModVersion)" WorkingDirectory="$(ProjectDir)" />
+        <Exec Command="tcli build" WorkingDirectory="$(ProjectDir)" />
     </Target>
 </Project>
